@@ -1,193 +1,71 @@
-# 🛍️ Order Service API
 
-Backend-сервис для управления заказами. Проект демонстрирует чистую архитектуру и современные практики backend-разработки на .NET 9 с использованием PostgreSQL.
+# OrderService
 
----
+Backend-сервис для управления заказами с использованием ASP.NET Core и PostgreSQL.
 
-## ✨ Возможности
+## Функциональность
 
-- ✅ **Полный CRUD** для заказов (Create, Read, Update, Delete)
-- ✅ **RESTful API** с правильными HTTP-методами и кодами ответов
-- ✅ **PostgreSQL** + Entity Framework Core (Code First подход)
-- ✅ **Swagger UI** для тестирования и документации API
-- ✅ **Миграции базы данных** (автоматическое создание/обновление схемы)
-- ✅ **Валидация данных** на уровне модели
+- Создание заказов
+- Получение списка заказов
+- Получение заказа по идентификатору
+- Обновление информации о заказах
+- Удаление заказов
+- Валидация входных данных
+- Управление схемой базы данных через миграции
+- Документирование API
 
----
+## Технологии
 
-## 🛠️ Технологический стек
+- C#
+- .NET 9
+- ASP.NET Core Web API
+- Entity Framework Core
+- PostgreSQL
+- Swagger / OpenAPI
 
-| Технология | Назначение |
-|------------|------------|
-| **.NET 9** | Основная платформа |
-| **ASP.NET Core Web API** | REST API |
-| **Entity Framework Core 9** | ORM для работы с БД |
-| **PostgreSQL 15** | База данных |
-| **Swagger / OpenAPI** | Документация API |
-| **Git** | Контроль версий |
+## API
 
----
+| Метод | Endpoint | Описание |
+|---|---|---|
+| GET | /api/Orders | Получение всех заказов |
+| GET | /api/Orders/{id} | Получение заказа |
+| POST | /api/Orders | Создание заказа |
+| PUT | /api/Orders/{id} | Обновление заказа |
+| DELETE | /api/Orders/{id} | Удаление заказа |
 
-## 📊 Модель данных
+## Пример запроса
 
-```csharp
-public class Order
-{
-    public int Id { get; set; }                    // Уникальный идентификатор
-    public string CustomerName { get; set; }        // Имя клиента
-    public string ProductName { get; set; }         // Название товара
-    public int Quantity { get; set; }                // Количество
-    public decimal Price { get; set; }               // Цена
-    public DateTime OrderDate { get; set; }          // Дата заказа (UTC)
-    public string Status { get; set; } = "New";      // Статус (New/Processing/Completed/Cancelled)
-}
-```
-
----
-
-## 📋 API Endpoints
-
-| Метод | URL | Описание |
-|-------|-----|----------|
-| **GET** | `/api/Orders` | Получить все заказы |
-| **GET** | `/api/Orders/{id}` | Получить заказ по ID |
-| **POST** | `/api/Orders` | Создать новый заказ |
-| **PUT** | `/api/Orders/{id}` | Обновить существующий заказ |
-| **DELETE** | `/api/Orders/{id}` | Удалить заказ |
-
----
-
-## 🔄 Примеры запросов
-
-### Создание заказа (POST)
-
-**Request:**
 ```json
 {
-  "customerName": "Иван Петров",
-  "productName": "Ноутбук ASUS",
-  "quantity": 1,
-  "price": 75000.00,
+  "customerName": "Ivan Ivanov",
+  "productName": "Laptop",
+  "quantity": 2,
+  "price": 75000,
   "status": "New"
 }
 ```
 
-**Response (201 Created):**
-```json
-{
-  "id": 1,
-  "customerName": "Иван Петров",
-  "productName": "Ноутбук ASUS",
-  "quantity": 1,
-  "price": 75000.00,
-  "orderDate": "2026-02-19T17:46:01.328028Z",
-  "status": "New"
-}
-```
+## Запуск
 
-### Получение всех заказов (GET)
-
-**Response (200 OK):**
-```json
-[
-  {
-    "id": 1,
-    "customerName": "Иван Петров",
-    "productName": "Ноутбук ASUS",
-    "quantity": 1,
-    "price": 75000.00,
-    "orderDate": "2026-02-19T17:46:01.328028Z",
-    "status": "New"
-  }
-]
-```
-
----
-
-## 🗂️ Структура проекта
-
-```
-OrderService/
-├── 📁 Controllers/
-│   └── OrdersController.cs           # API контроллеры
-├── 📁 Data/
-│   └── AppDbContext.cs                # Работа с БД
-├── 📁 Models/
-│   └── Order.cs                       # Сущности
-├── 📁 Migrations/                      # Миграции EF Core
-├── 📄 Program.cs                       # Точка входа
-├── 📄 appsettings.json                 # Конфигурация
-└── 📄 OrderService.csproj              # Файл проекта
-```
-
----
-
-## 🚀 Запуск проекта локально
-
-### Предварительные требования
-
-- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
-- [PostgreSQL 15](https://www.postgresql.org/download/)
-- [Visual Studio 2022](https://visualstudio.microsoft.com/) или [VS Code](https://code.visualstudio.com/)
-- [Git](https://git-scm.com/)
-
-### Пошаговая инструкция
-
-**1. Клонировать репозиторий**
+Необходимы .NET 9 SDK и PostgreSQL.
 
 ```bash
 git clone https://github.com/weizis/OrderService.git
 cd OrderService
+dotnet restore
 ```
 
-**2. Настроить подключение к БД**
+Настроить строку подключения DefaultConnection в appsettings.json.
 
-Открой `appsettings.json` и укажи свой пароль от PostgreSQL:
-
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5432;Database=ordersdb;Username=postgres;Password=your_password_here"
-  }
-}
-```
-
-**3. Создать базу данных и применить миграции**
+Применить миграции и запустить приложение:
 
 ```bash
 dotnet ef database update
-```
-
-*Если нет dotnet ef:*
-```bash
-dotnet tool install --global dotnet-ef
-```
-
-**4. Запустить приложение**
-
-```bash
 dotnet run
 ```
 
-**5. Открыть Swagger UI**
+Для выполнения миграций необходим инструмент dotnet-ef.
 
-Перейди по адресу: `https://localhost:7037/swagger`
+## Цель проекта
 
----
-
-## 🔜 Планы по развитию
-
-- [ ] **🐳 Docker-контейнеризация** — запуск API и PostgreSQL в контейнерах
-- [ ] **🐙 Docker Compose** — оркестрация нескольких контейнеров одной командой
-- [ ] **🧪 Юнит-тесты** — покрытие CRUD операций xUnit тестами
-- [ ] **📝 Логирование** — добавление Serilog для логирования запросов
-- [ ] **✅ Валидация** — FluentValidation для моделей
-- [ ] **🚨 Обработка ошибок** — глобальный middleware для обработки исключений
-- [ ] **📄 Пагинация** — для GET /api/orders
-- [ ] **🔍 Фильтрация и сортировка** — по дате, статусу, цене
-
----
-
-## 📄 Лицензия
-
-Этот проект распространяется под лицензией MIT. Смотри файл [LICENSE](LICENSE) для деталей.
+Практическая реализация REST API, CRUD-операций и взаимодействия backend-приложения с реляционной базой данных.
